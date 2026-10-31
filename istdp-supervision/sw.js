@@ -1,7 +1,7 @@
 // Service worker: shows push notifications, opens the app when one is tapped,
 // and keeps a copy of the app's files so it opens quickly and offline.
 
-const CACHE = 'roster-v11';
+const CACHE = 'roster-v12';
 const SHELL = ['./', './index.html', './app.js', './config.js', './manifest.webmanifest', './icon-192.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
@@ -21,7 +21,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET' || !req.url.startsWith(self.registration.scope)) return;
   event.respondWith((async () => {
     try {
-      const res = await fetch(req);
+      // Always check with the server (GitHub Pages otherwise lets browsers reuse files for 10 minutes).
+      const res = await fetch(req, { cache: 'no-cache' });
       if (res.ok) (await caches.open(CACHE)).put(req, res.clone());
       return res;
     } catch (e) {
