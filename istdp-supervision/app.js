@@ -515,6 +515,15 @@ function mainView() {
         <button class="big" data-act="decline" data-id="${u.invite.offerId}" ${busy ? 'disabled' : ''}>Can't this time</button>
       </div></div>`).join('');
 
+  const stepBacks = s.upcoming.filter((u) => u.stepBack).map((u) => `<div class="card invite">
+      <h3>Could you step back on ${esc(u.label)}?</h3>
+      <p>${u.stepBack.count} people are expecting to present and there are only ${u.spots} spots. People who've presented the most are asked first, one at a time.</p>
+      <p>Please answer by <strong>${esc(u.stepBack.deadline)}</strong>. Stepping back doesn't count as a pass.</p>
+      <div class="row" style="margin-top:12px">
+        <button class="big primary" data-act="step-back" data-answer="yes" data-id="${u.stepBack.offerId}" ${busy ? 'disabled' : ''}>Yes, I'll step back</button>
+        <button class="big" data-act="step-back" data-answer="no" data-id="${u.stepBack.offerId}" ${busy ? 'disabled' : ''}>No, I'm keeping my spot</button>
+      </div></div>`).join('');
+
   const sessions = s.upcoming.length ? s.upcoming.map(sessionCard).join('') : '<p class="muted">No dates yet. Add the next supervision date below.</p>';
 
   const addDate = openPanel === 'add'
@@ -532,6 +541,7 @@ function mainView() {
     ${flashHtml()}
     ${notificationCard()}
     ${invites}
+    ${stepBacks}
     ${adminOfferCard()}
     <h2>Upcoming supervision</h2>
     <p class="small muted" style="margin-top:-4px">${g.spots} presenting spots per session.</p>
@@ -614,12 +624,63 @@ function adminLoginView() {
     <footer>${back}</footer>`;
 }
 
+function sheetReview(sh) {
+  const pend = sh && sh.linked && sh.pending;
+  if (!pend) return '';
+  return `<div class="card invite">
+      <h3 style="margin-top:0">Sheet sync: ${pend.items.length} change${pend.items.length === 1 ? '' : 's'} to review</h3>
+      <p class="small muted">Waiting since ${esc(pend.when)}. Nothing has been changed yet.</p>
+      <ul class="review">${pend.items.map((t) => `<li class="${t.includes('⚠') ? 'warn-text' : ''}">${esc(t)}</li>`).join('')}</ul>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" data-act="sheet-approve" data-sig="${esc(pend.signature)}" ${busy ? 'disabled' : ''}>Approve all</button>
+        <button data-act="sheet-reject" data-sig="${esc(pend.signature)}" ${busy ? 'disabled' : ''}>Ignore</button>
+      </div>
+      <p class="small muted" style="margin-bottom:0">If something looks wrong, tap Ignore and fix it in the sheet or the app by hand. A ⚠ usually means one person has two different names.</p></div>`;
+}
+
+function sheetSection(sh) {
+  if (!sh || !sh.linked) {
+    return `<div class="card"><p style="margin-top:0">Keep the group's schedule sheet in step with the app. Set up the Google script first (setup guide, "Linking the Google Sheet"), then paste its details here.</p>
+      <form class="stack" data-form="sheet-link">
+        <label class="field">Web app URL from the script<input name="url" required placeholder="https://script.google.com/macros/s/…/exec"></label>
+        <label class="field">Secret (the SHEET_SECRET you saved in the script)<input name="secret" type="password" required minlength="8" autocomplete="off"></label>
+        <div><button class="primary" ${busy ? 'disabled' : ''}>Link and sync</button></div>
+      </form>
+      <p class="small muted">Safety mode is on to start with: nothing in the sheet or the app is changed until you approve it here.</p></div>`;
+  }
+  const st = sh.status;
+  const pend = sh.pending;
+  const review = pend ? `<div class="card invite">
+      <h3 style="margin-top:0">${pend.items.length} change${pend.items.length === 1 ? '' : 's'} to review</h3>
+      <p class="small muted">Waiting since ${esc(pend.when)}. Nothing has been changed yet.</p>
+      <ul class="review">${pend.items.map((t) => `<li class="${t.includes('⚠') ? 'warn-text' : ''}">${esc(t)}</li>`).join('')}</ul>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" data-act="sheet-approve" data-sig="${esc(pend.signature)}" ${busy ? 'disabled' : ''}>Approve all</button>
+        <button data-act="sheet-reject" data-sig="${esc(pend.signature)}" ${busy ? 'disabled' : ''}>Ignore</button>
+      </div>
+      <p class="small muted" style="margin-bottom:0">If something looks wrong, tap Ignore and fix it in the sheet or the app by hand. A ⚠ usually means one person has two different names.</p></div>` : '';
+  const result = !st ? '<p class="small muted">Not synced yet.</p>'
+    : !st.ok ? `<p class="small"><span class="badge warn">sync failed</span> ${esc(st.when)}: ${esc(st.error)}</p>`
+      : st.held ? `<p class="small"><span class="badge warn">waiting for your review</span> checked ${esc(st.when)}</p>`
+        : st.ignored ? `<p class="small"><span class="badge">differences ignored</span> checked ${esc(st.when)}</p>`
+          : `<p class="small"><span class="badge ok">in sync</span> ${esc(st.when)}</p>`;
+  const notes = st && st.notes && st.notes.length ? `<ul class="small">${st.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : '';
+  return `<div class="card">${result}${notes}
+    ${pend ? '<p class="small warn-text">Changes are waiting for your review at the top of this page.</p>' : ''}
+    <label class="row small" style="margin:8px 0"><input type="checkbox" data-change="sheet-safety" ${sh.safety ? 'checked' : ''}>
+      Safety mode: ask me before changing the sheet or the app</label>
+    ${sh.safety && !sh.adminNotified ? '<p class="small warn-text">Open this admin page from your own roster app (signed in as a group member) so review notifications can reach you.</p>' : ''}
+    <p class="small muted">Checks after every change in the app and at each scheduler run. Only today's and future rows are read or written.</p>
+    <div class="row"><button data-act="admin" data-action="sheet_sync">Check now</button>
+    <button class="link small danger" data-act="admin" data-action="sheet_unlink" data-confirm="Stop syncing with the sheet? The sheet itself won't be changed.">Unlink</button></div></div>`;
+}
+
 function adminView() {
   if (!adminGroup || !adminTokens[adminGroup]) return adminLoginView();
   if (!adminState) return '<div class="spinner" aria-label="Loading"></div>';
   const a = adminState;
   const g = a.group;
-  const responseWord = { pending: 'waiting', accepted: 'yes', declined: 'no', expired: 'no reply', withdrawn: 'withdrawn', full: 'filled before reply', dropped: 'pulled out', unreachable: 'skipped (no notifications)', retry: 'skipped (no notifications), reconsidered later' };
+  const responseWord = { pending: 'waiting', accepted: 'yes', declined: 'no', expired: 'no reply', withdrawn: 'withdrawn', full: 'filled before reply', dropped: 'pulled out', unreachable: 'skipped (no notifications)', retry: 'skipped (no notifications), reconsidered later', sug_declined: 'suggestion removed in sheet', sb_pending: 'asked to step back', sb_yes: 'stepped back', sb_no: 'kept spot', sb_expired: 'no reply to step-back', sb_withdrawn: 'step-back no longer needed', sb_unreachable: 'step-back skipped (no notifications)' };
 
   const sessions = a.sessions.map((s) => {
     const notIn = a.members.filter((m) => m.active && !s.presenters.some((p) => p.id === m.id));
@@ -669,6 +730,7 @@ function adminView() {
       <span class="who"><button class="link" data-act="admin-logout">Log out</button></span></header>
     ${otherGroups ? '<p class="small"><button class="link" data-act="admin-other">Manage a different group</button></p>' : ''}
     ${flashHtml()}
+    ${sheetReview(a.sheet)}
     <h2>Sessions</h2>
     ${sessions}
     <details class="card"><summary>Add a session</summary>
@@ -702,8 +764,10 @@ function adminView() {
     <div class="card"><form class="inline" data-form="change-password">
       <label class="field">New admin password<input type="password" name="password" minlength="6" required autocomplete="new-password"></label>
       <button>Change password</button></form></div>
+    <h2>Google Sheet</h2>
+    ${sheetSection(a.sheet)}
     <div class="card"><button data-act="admin" data-action="run_tick">Run the scheduler now</button>
-      <p class="small muted">It runs by itself every hour.</p></div>
+      <p class="small muted">It runs by itself at 9 am, 1 pm and 5 pm (8 am, 12 pm and 4 pm outside daylight saving).</p></div>
     <h2>Notification log</h2>
     <details class="card"><summary>Show the last 30 notifications</summary>
       <div style="overflow-x:auto;margin-top:8px"><table>
@@ -802,6 +866,16 @@ el.addEventListener('click', (ev) => {
         if (c && c.outcome === 'accepted') say('Added. Now close the browser and open Supervision from your home screen.');
       }).finally(() => { installEvent = null; render(); });
       break;
+    case 'step-back':
+      if (d.answer === 'yes' && !confirm('Step back from this session?')) return;
+      act(async () => (await api('step-back', { offerId: id, action: d.answer })).message);
+      break;
+    case 'sheet-approve':
+      act(async () => (await api('admin/action', { action: 'sheet_approve', signature: d.sig }, { admin: true })).message);
+      break;
+    case 'sheet-reject':
+      act(async () => (await api('admin/action', { action: 'sheet_reject', signature: d.sig }, { admin: true })).message);
+      break;
     case 'admin-remove':
       if (!confirm(`Remove ${d.name} from this session? It won't count as a pass.`)) return;
       adminGroup = current;
@@ -833,6 +907,10 @@ el.addEventListener('change', (ev) => {
   if (!s) return;
   if (s.dataset.change === 'switch-group') {
     setCurrent(s.value); state = null; openPanel = null; say(null); render(); refresh();
+  } else if (s.dataset.change === 'sheet-safety') {
+    const on = s.checked;
+    if (!on && !confirm('Turn off safety mode? Changes will be made to the sheet and the app automatically.')) { s.checked = true; return; }
+    act(async () => (await api('admin/action', { action: 'sheet_safety', on }, { admin: true })).message);
   } else if (s.dataset.change === 'admin-group') {
     adminGroup = s.value; say(null); render();
   }
@@ -887,6 +965,7 @@ el.addEventListener('submit', (ev) => {
     case 'add-member': adminAct({ action: 'add_member', name: v.name }); break;
     case 'rename': adminAct({ action: 'rename_member', id, name: v.name }); break;
     case 'set-prior': adminAct({ action: 'set_prior', id, prior: Number(v.prior) }); break;
+    case 'sheet-link': adminAct({ action: 'sheet_link', url: v.url, secret: v.secret }); break;
     case 'set-prior-all':
       act(async () => {
         const changed = adminState.members.filter((m) => m.active && Number(v[`p${m.id}`]) !== (m.prior || 0));
@@ -927,6 +1006,9 @@ if ('serviceWorker' in navigator) {
     if (!e.data) return;
     if (e.data.type === 'open-group' && devices[e.data.group] && !isAdminView()) {
       setCurrent(e.data.group); state = null; joining = false;
+    }
+    if (e.data.type === 'open-group' && e.data.admin && devices[e.data.group]) {
+      setCurrent(e.data.group); adminGroup = String(e.data.group); adminState = null; location.hash = '#admin'; return;
     }
     if (!openPanel) refresh();
   });
