@@ -627,15 +627,25 @@ function adminLoginView() {
 function sheetReview(sh) {
   const pend = sh && sh.linked && sh.pending;
   if (!pend) return '';
-  return `<div class="card invite">
-      <h3 style="margin-top:0">Sheet sync: ${pend.items.length} change${pend.items.length === 1 ? '' : 's'} to review</h3>
+  const items = pend.items || [];
+  const decisions = pend.decisions || [];
+  const choices = decisions.map((d) => `<div class="card invite">
+      <h3 style="margin-top:0">Which time is right for ${esc(d.label.replace(/ at .*/, ''))}?</h3>
+      <p>The sheet (row ${d.row}) says <strong>${esc(d.sheetLabel)}</strong>; the app says <strong>${esc(d.appLabel)}</strong>. The one you pick is copied to the other.</p>
+      <div class="row">
+        <button class="primary" data-act="sheet-decide" data-date="${esc(d.date)}" data-use="sheet" ${busy ? 'disabled' : ''}>Use ${esc(d.sheetLabel)} (sheet)</button>
+        <button class="primary" data-act="sheet-decide" data-date="${esc(d.date)}" data-use="app" ${busy ? 'disabled' : ''}>Use ${esc(d.appLabel)} (app)</button>
+      </div></div>`).join('');
+  const review = items.length ? `<div class="card invite">
+      <h3 style="margin-top:0">Sheet sync: ${items.length} change${items.length === 1 ? '' : 's'} to review</h3>
       <p class="small muted">Waiting since ${esc(pend.when)}. Nothing has been changed yet.</p>
-      <ul class="review">${pend.items.map((t) => `<li class="${t.includes('⚠') ? 'warn-text' : ''}">${esc(t)}</li>`).join('')}</ul>
+      <ul class="review">${items.map((t) => `<li class="${t.includes('⚠') ? 'warn-text' : ''}">${esc(t)}</li>`).join('')}</ul>
       <div class="row" style="margin-top:10px">
         <button class="primary" data-act="sheet-approve" data-sig="${esc(pend.signature)}" ${busy ? 'disabled' : ''}>Approve all</button>
         <button data-act="sheet-reject" data-sig="${esc(pend.signature)}" ${busy ? 'disabled' : ''}>Ignore</button>
       </div>
-      <p class="small muted" style="margin-bottom:0">If something looks wrong, tap Ignore and fix it in the sheet or the app by hand. A ⚠ usually means one person has two different names.</p></div>`;
+      <p class="small muted" style="margin-bottom:0">If something looks wrong, tap Ignore and fix it in the sheet or the app by hand. A ⚠ usually means one person has two different names.</p></div>` : '';
+  return choices + review;
 }
 
 function sheetSection(sh) {
@@ -661,12 +671,12 @@ function sheetSection(sh) {
       <p class="small muted" style="margin-bottom:0">If something looks wrong, tap Ignore and fix it in the sheet or the app by hand. A ⚠ usually means one person has two different names.</p></div>` : '';
   const result = !st ? '<p class="small muted">Not synced yet.</p>'
     : !st.ok ? `<p class="small"><span class="badge warn">sync failed</span> ${esc(st.when)}: ${esc(st.error)}</p>`
-      : st.held ? `<p class="small"><span class="badge warn">waiting for your review</span> checked ${esc(st.when)}</p>`
+      : st.held || pend ? `<p class="small"><span class="badge warn">waiting for you</span> checked ${esc(st.when)}</p>`
         : st.ignored ? `<p class="small"><span class="badge">differences ignored</span> checked ${esc(st.when)}</p>`
           : `<p class="small"><span class="badge ok">in sync</span> ${esc(st.when)}</p>`;
   const notes = st && st.notes && st.notes.length ? `<ul class="small">${st.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : '';
   return `<div class="card">${result}${notes}
-    ${pend ? '<p class="small warn-text">Changes are waiting for your review at the top of this page.</p>' : ''}
+    ${pend ? '<p class="small warn-text">Something is waiting for you at the top of this page.</p>' : ''}
     <label class="row small" style="margin:8px 0"><input type="checkbox" data-change="sheet-safety" ${sh.safety ? 'checked' : ''}>
       Safety mode: ask me before changing the sheet or the app</label>
     ${sh.safety && !sh.adminNotified ? '<p class="small warn-text">Open this admin page from your own roster app (signed in as a group member) so review notifications can reach you.</p>' : ''}
@@ -759,6 +769,7 @@ function adminView() {
         <label class="field">Presenters per session<input type="number" name="spots" min="1" max="10" value="${g.spots}" style="width:110px"></label>
         <label class="field">Also invite for later sessions within (days)<input type="number" name="offerLeadDays" min="3" max="60" value="${g.offerLeadDays}" style="width:110px"></label>
         <label class="field">Hours to answer<input type="number" name="replyHours" min="12" max="168" value="${g.replyHours}" style="width:110px"></label>
+        <label class="field">Session length (minutes)<input type="number" name="sessionMinutes" min="15" max="600" step="15" value="${g.sessionMinutes || 120}" style="width:110px"></label>
       </div>
       <div><button ${busy ? 'disabled' : ''}>Save settings</button></div></form></div>
     <div class="card"><form class="inline" data-form="change-password">
@@ -873,6 +884,9 @@ el.addEventListener('click', (ev) => {
     case 'sheet-approve':
       act(async () => (await api('admin/action', { action: 'sheet_approve', signature: d.sig }, { admin: true })).message);
       break;
+    case 'sheet-decide':
+      act(async () => (await api('admin/action', { action: 'sheet_decide', date: d.date, use: d.use }, { admin: true })).message);
+      break;
     case 'sheet-reject':
       act(async () => (await api('admin/action', { action: 'sheet_reject', signature: d.sig }, { admin: true })).message);
       break;
@@ -978,7 +992,7 @@ el.addEventListener('submit', (ev) => {
       adminAct({ action: 'merge_members', fromId: id, intoId: Number(v.intoId) });
       break;
     case 'group-settings':
-      adminAct({ action: 'group_settings', name: v.name, spots: Number(v.spots), offerLeadDays: Number(v.offerLeadDays), replyHours: Number(v.replyHours) });
+      adminAct({ action: 'group_settings', name: v.name, spots: Number(v.spots), offerLeadDays: Number(v.offerLeadDays), replyHours: Number(v.replyHours), sessionMinutes: Number(v.sessionMinutes) });
       groupNames = {};
       break;
     case 'change-password':
