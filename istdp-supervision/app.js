@@ -771,6 +771,8 @@ function adminView() {
         <label class="field">Hours to answer<input type="number" name="replyHours" min="12" max="168" value="${g.replyHours}" style="width:110px"></label>
         <label class="field">Session length (minutes)<input type="number" name="sessionMinutes" min="15" max="600" step="15" value="${g.sessionMinutes || 120}" style="width:110px"></label>
       </div>
+      <label class="row small"><input type="checkbox" name="notifyNewMember" ${g.notifyNewMember !== false ? 'checked' : ''}>
+        Notify me when someone joins as a new name (so you can merge them if they're already on the list)</label>
       <div><button ${busy ? 'disabled' : ''}>Save settings</button></div></form></div>
     <div class="card"><form class="inline" data-form="change-password">
       <label class="field">New admin password<input type="password" name="password" minlength="6" required autocomplete="new-password"></label>
@@ -992,7 +994,7 @@ el.addEventListener('submit', (ev) => {
       adminAct({ action: 'merge_members', fromId: id, intoId: Number(v.intoId) });
       break;
     case 'group-settings':
-      adminAct({ action: 'group_settings', name: v.name, spots: Number(v.spots), offerLeadDays: Number(v.offerLeadDays), replyHours: Number(v.replyHours), sessionMinutes: Number(v.sessionMinutes) });
+      adminAct({ action: 'group_settings', name: v.name, spots: Number(v.spots), offerLeadDays: Number(v.offerLeadDays), replyHours: Number(v.replyHours), sessionMinutes: Number(v.sessionMinutes), notifyNewMember: v.notifyNewMember === 'on' });
       groupNames = {};
       break;
     case 'change-password':
