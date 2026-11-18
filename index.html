@@ -11,8 +11,8 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0">
-    <title>Pendulum Psychology | David O'Donohue, Clinical Psychologist</title>
-    <meta name="description" content="Clinical psychology in Canberra. A safe, non-judgemental space to explore your inner world. David O'Donohue | Deakin, ACT.">
+    <title>Clinical Psychologist Canberra | David O'Donohue | Pendulum Psychology</title>
+    <meta name="description" content="David O'Donohue, clinical psychologist in Deakin, Canberra. In-depth, emotion-focused therapy for adults, in person or by telehealth. Medicare rebates available.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://pendulumpsychology.com.au/">
     <link rel="alternate" href="https://pendulumpsychology.com.au/" hreflang="en-AU">
@@ -26,40 +26,50 @@
     <meta name="theme-color" content="#122C2E">
 
     <meta property="og:locale" content="en_AU">
-    <meta property="og:title" content="Pendulum Psychology | David O'Donohue, Clinical Psychologist">
+    <meta property="og:title" content="Clinical Psychologist Canberra | David O'Donohue | Pendulum Psychology">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://pendulumpsychology.com.au/">
     <meta property="og:image" content="https://pendulumpsychology.com.au/android-chrome-512x512.png">
-    <meta property="og:description" content="Clinical psychologist David O'Donohue offers therapy for adults in Canberra and via telehealth. A safe, non-judgemental space to explore your inner world at your own pace.">
+    <meta property="og:description" content="In-depth, emotion-focused therapy for adults in Canberra and by telehealth, with clinical psychologist David O'Donohue.">
     <meta property="og:site_name" content="Pendulum Psychology">
 
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
+        "@type": ["MedicalBusiness", "LocalBusiness"],
         "name": "Pendulum Psychology",
+        "description": "Clinical psychology practice in Deakin, Canberra offering in-depth psychotherapy for adults, in person and by telehealth.",
         "email": "pendulumpsychology@gmail.com",
-        "image": "https://pendulumpsychology.com.au/android-chrome-512x512.png",
+        "image": "https://pendulumpsychology.com.au/assets/profile3.webp",
+        "logo": "https://pendulumpsychology.com.au/android-chrome-512x512.png",
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "Unit 5, 10 Thesiger Court",
             "addressLocality": "Deakin",
-            "postalCode": "2600"
+            "addressRegion": "ACT",
+            "postalCode": "2600",
+            "addressCountry": "AU"
         },
+        "areaServed": "Canberra",
         "url": "https://pendulumpsychology.com.au/",
         "priceRange": "$260",
+        "founder": {
+            "@type": "Person",
+            "name": "David O'Donohue",
+            "jobTitle": "Clinical Psychologist"
+        },
         "openingHoursSpecification": [
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Thursday", "Friday"],
-                "opens": "10:00",
-                "closes": "16:00"
-            },
             {
                 "@type": "OpeningHoursSpecification",
                 "dayOfWeek": ["Monday"],
                 "opens": "10:00",
                 "closes": "15:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Thursday", "Friday"],
+                "opens": "10:00",
+                "closes": "16:00"
             }
         ]
     }
@@ -262,6 +272,31 @@
         }
         .approach-point p { font-size: 0.92rem; color: var(--text-body); line-height: 1.8; }
 
+        /* SESSION + FIT (draft additions) */
+        .hero-facts { font-size: 0.85rem !important; letter-spacing: 0.04em; color: var(--text-light) !important; margin-top: -0.5rem; }
+        .mid-cta { margin-top: var(--space-md); }
+        .session-steps { list-style: none; padding: 0; margin-top: var(--space-md); counter-reset: step; }
+        .session-steps li {
+            counter-increment: step; position: relative; padding: 0 0 1.1rem 2.4rem;
+            font-size: 0.95rem; color: var(--text-body); line-height: 1.8;
+        }
+        .session-steps li::before {
+            content: counter(step); position: absolute; left: 0; top: 0.1rem;
+            width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--teal-pale);
+            color: var(--teal-deepest); font-size: 0.8rem; display: flex; align-items: center; justify-content: center;
+        }
+        .session-steps strong { color: var(--teal-deepest); font-weight: 500; }
+        .fit { background: white; border-top: 1px solid rgba(26, 44, 45, 0.06); }
+        .fit-list { list-style: none; padding: 0; }
+        .fit-list li { font-size: 0.92rem; color: var(--text-body); line-height: 1.75; padding: 0.35rem 0; }
+        .fit-list li::before { content: ''; display: inline-block; width: 4px; height: 4px; background: var(--teal-light); border-radius: 50%; margin-right: 0.6rem; vertical-align: middle; }
+        .fit-list a { color: var(--teal-mid); }
+        .crisis-note {
+            margin-top: var(--space-md); padding: var(--space-md) var(--space-lg);
+            background: var(--cream-dark); border-radius: 8px; font-size: 0.9rem;
+            color: var(--text-body); line-height: 1.8;
+        }
+
         /* ABOUT */
         .about { background: var(--cream); }
         .about-grid {
@@ -438,6 +473,7 @@
         </button>
         <ul class="nav-links" id="navLinks">
             <li><a href="#how-i-work">How I Work</a></li>
+            <li><a href="#fit">Is This For Me?</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#practical">Details</a></li>
             <li><a href="#faq">FAQ</a></li>
@@ -445,11 +481,15 @@
         </ul>
     </nav>
 
+    <!-- Homepage body. Sections: hero, what brings people here,
+         how I work, what a session is like, where to start, about, practical, FAQ. Final CTA and footer unchanged. -->
+
     <section class="hero">
         <div class="hero-inner">
             <div class="hero-text">
-                <h1>You don't need to have it <em>figured out</em> before you walk in.</h1>
-                <p>Therapy can be a place where you don't have to perform wellness, have the right words, or know what you need. You can just show up.</p>
+                <h1>Clinical psychologist in Canberra, for when you want to understand <em>what's really going on.</em></h1>
+                <p>You don't need to have it figured out before you walk in. It's okay to come and ask for help, and work it out together.</p>
+                <p class="hero-facts">Deakin, ACT &middot; Telehealth &middot; Medicare rebates available</p>
                 <div>
                     <a href="https://pendulumpsychology.com.au/booking" class="btn-primary">Book a Session</a>
                     <a href="#how-i-work" class="btn-secondary">Learn how I work</a>
@@ -457,7 +497,7 @@
             </div>
             <div class="hero-photo">
                 <div class="photo-frame">
-                    <img src="https://pendulumpsychology.com.au/assets/profile1.webp" alt="David O'Donohue, Clinical Psychologist in Canberra">
+                    <img src="https://pendulumpsychology.com.au/assets/profile3.webp" alt="David O'Donohue, Clinical Psychologist in Deakin, Canberra">
                 </div>
             </div>
         </div>
@@ -466,37 +506,80 @@
     <section class="brings-you" id="brings-you">
         <div class="section-inner reveal">
             <div class="section-label">What brings people here</div>
-            <h2 class="section-heading">Sometimes it's a specific thing. <em>Often it isn't.</em></h2>
-            <p class="body-text">A relationship that keeps going the same way. Anxiety that runs your day. A loss that won't settle. Or something harder to pin down: a flatness, a restlessness, a quiet feeling of being disconnected from yourself.</p>
-            <p class="body-text">You might notice contradictions. Part of you feels confident, another part doesn't buy it. You tell people you're fine, but your chest is tight. You push people away and want them closer at the same time.</p>
-            <p class="body-text">These aren't signs of brokenness. They're usually pointing at something. You don't need a name for it before you come in.</p>
+            <h2 class="section-heading">Something isn't working, <em>and you'd like it to be different.</em></h2>
+            <p class="body-text">Anxiety that runs your day. Feeling flat, sad, or cut off, without being sure why. Relationships that keep ending the same way, or one that keeps going round the same pattern. A loss that's hard to talk about.</p>
+            <p class="body-text">You might notice contradictions. You tell people you're fine, but your chest is tight. You push people away and want them closer at the same time.</p>
+            <p class="body-text">You don't need the right words for it, or a diagnosis. Coming in and saying something isn't right is enough to start.</p>
         </div>
     </section>
 
     <section class="how-i-work" id="how-i-work">
         <div class="section-inner wide reveal">
             <div class="section-label">How I work</div>
-            <h2 class="section-heading">There's no script and no <em>predetermined destination.</em></h2>
-            <p class="body-text">I work without a fixed structure. I pay attention to what you say and how you say it, and I'm curious about the things that are harder to say. I won't push you into territory you're not ready for. But if I notice something in the room, I'm not going to pretend it isn't there.</p>
-            <p class="body-text">People change in different ways. Sometimes it comes from understanding something about yourself that you couldn't see before. Sometimes it comes from having a different experience: discovering, in the room, that you can feel something you've been avoiding and survive it. That your defences don't have to grip so tight. Those two things tend to feed each other.</p>
-            <p class="body-text">I think there's often a part of people that already knows what it needs, and a part that's afraid of it. A lot of what happens in therapy happens in that tension. I try to stay open to both sides without rushing toward a resolution.</p>
+            <h2 class="section-heading">Tried the strategies, <em>and still stuck?</em></h2>
+            <p class="body-text">Maybe you've read the books, tried the apps, done the breathing exercises. Maybe you already know what you "should" be doing. And maybe, despite all of that, you're still struggling.</p>
+            <p class="body-text">That doesn't mean you've done it wrong. Often it means something underneath hasn't been understood yet: a feeling that's been hard to have, a fear that's been quietly running things, or a part of you that wants something different from the rest of you.</p>
+            <p class="body-text">Therapy can be a chance to find out what that is. What have the strategies been missing? What's really going on? And what do you really want for yourself?</p>
 
             <div class="approach-points">
                 <div class="approach-point reveal">
-                    <h3>Safety comes first</h3>
-                    <p>Not much happens without it. I try to be someone who won't be thrown by what you bring and who has no agenda about where you should end up. Someone who can sit with you in the hard parts without rushing to make them better.</p>
+                    <h3>What you want for yourself</h3>
+                    <p>I'll try to understand what you'd like to be different, and what's been getting in the way. Not what you think you should want, or what someone else wants for you. Sometimes working that out is a big part of the work.</p>
                 </div>
                 <div class="approach-point reveal">
-                    <h3>Understanding, not instruction</h3>
-                    <p>I'm not here to teach you what to think or do. I'm here to help you get closer to what you actually want, and to what's been in the way. We figure that out together.</p>
+                    <h3>Paying close attention</h3>
+                    <p>I pay attention to what you say, how you say it, what you avoid, and how you avoid it. Sometimes I'll reflect back something about you that you might never have noticed.</p>
                 </div>
                 <div class="approach-point reveal">
-                    <h3>Getting to know your inner world</h3>
-                    <p>Anxiety that kept you alert. Numbness that got you through something. A harsh inner voice trying to keep you in line. These started as protection. The work isn't about me making sense of them for you. It's about you becoming familiar with them, so they don't have to run things from the background.</p>
+                    <h3>Respecting what's hard</h3>
+                    <p>Looking deeper, or changing, can be scary. I won't ask you to do either. I'd rather get to know you, and what makes it hard. Once it's clear what's going on and what you really want, change tends to come from you.</p>
                 </div>
                 <div class="approach-point reveal">
-                    <h3>Feeling it matters</h3>
-                    <p>Pain that gets avoided doesn't go anywhere. It stays and influences things. When difficult feelings are finally allowed rather than fought, they tend to move through on their own. That can't be forced, and it doesn't happen on a schedule.</p>
+                    <h3>Why it's hard to do alone</h3>
+                    <p>What's driving things can be uncomfortable, overwhelming, or hidden from view altogether, so it makes sense that it's hard to get to on your own. It can help to have someone sit with you in it, ask questions you haven't been asked, and notice what's hard to see from the inside.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="brings-you" id="session">
+        <div class="section-inner reveal">
+            <div class="section-label">What a session is like</div>
+            <h2 class="section-heading">What to expect when you come in</h2>
+            <ol class="session-steps">
+                <li><strong>Sessions are 50 minutes,</strong> in person in Deakin or by telehealth.</li>
+                <li><strong>We start wherever you are.</strong> You can bring something specific, or just what's been on your mind.</li>
+                <li><strong>I'll ask questions,</strong> and I'll be curious about what you feel as well as what you think.</li>
+                <li><strong>I'll share what I notice</strong> when it seems useful, and you can tell me if it doesn't fit.</li>
+                <li><strong>Over time,</strong> we work out what's been in the way, and what we need to understand, unpack, or face together to get past it.</li>
+            </ol>
+            <p class="body-text">Some people leave the first session feeling lighter. Some feel stirred up. Both are normal. If something about how we're working doesn't sit right with you, you're welcome to say so.</p>
+            <div class="mid-cta"><a href="https://pendulumpsychology.com.au/booking" class="btn-primary">Book a Session</a></div>
+        </div>
+    </section>
+
+    <section class="fit" id="fit">
+        <div class="section-inner wide reveal">
+            <div class="section-label">Is this for me?</div>
+            <h2 class="section-heading">Finding the right <em>next step</em></h2>
+            <div class="approach-points">
+                <div class="approach-point">
+                    <h3>This could be a good next step if you</h3>
+                    <ul class="fit-list">
+                        <li>have tried strategies or advice and are still struggling</li>
+                        <li>keep ending up in the same patterns in relationships or work</li>
+                        <li>want to understand why you feel and react the way you do</li>
+                        <li>want someone who will be honest with you as well as gentle</li>
+                    </ul>
+                </div>
+                <div class="approach-point">
+                    <h3>You might like to try something else first if you</h3>
+                    <ul class="fit-list">
+                        <li>want practical tips and haven't tried any yet; it may be worth starting there, and if they don't help, I'm here</li>
+                        <li>need an assessment, diagnosis, or report, which I don't provide</li>
+                        <li>are looking for therapy for a child or teenager</li>
+                        <li>need support in a crisis (see below)</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -507,15 +590,14 @@
             <div class="about-grid">
                 <div>
                     <div class="about-photo">
-                        <img src="https://pendulumpsychology.com.au/assets/profile2.webp" alt="David O'Donohue, Clinical Psychologist in Canberra">
+                        <img src="https://pendulumpsychology.com.au/assets/profile1.webp" alt="David O'Donohue, Clinical Psychologist in Canberra">
                     </div>
                 </div>
                 <div class="about-content">
                     <div class="section-label">About me</div>
                     <h2 class="section-heading">David O'Donohue</h2>
-                    <p class="body-text">I'm a clinical psychologist in Deakin, Canberra. My thinking draws on psychodynamic and relational ideas. In practice, that means I'm interested in how your past shows up in your present. Not to dwell on history for its own sake, but because what you're carrying from back then is usually affecting things now.</p>
-                    <p class="body-text">I don't follow one framework religiously. I've learned from a few different traditions, but when I'm in the room I try to let go of theory and actually see the person in front of me. Everyone is different. I'd rather see you clearly than fit you into a model.</p>
-                    <p class="body-text">Some people want support and someone to talk to who won't judge them. Some want to go deeper, even when that's uncomfortable. I can work either way, and most people move between the two over time.</p>
+                    <p class="body-text">I'm a clinical psychologist working with adults in Deakin, Canberra, and by telehealth. My focus is on what's happening for you now: what you're feeling, what you really want, and what's getting in the way. Often, parts of the past are still alive in the present, and when they are, that's where we'll meet them.</p>
+                    <p class="body-text">I've learned from several therapy traditions, and I'm currently completing core training in Intensive Short-Term Dynamic Psychotherapy (ISTDP). In the room, though, I try to set theory aside and pay attention to you: what you seem to be feeling, what's hard to say, and whether we're really connecting or something is in the way.</p>
                 </div>
             </div>
         </div>
@@ -528,7 +610,7 @@
             <div class="info-grid">
                 <div class="info-card">
                     <h3>Fees</h3>
-                    <p>Sessions are $260. With a Mental Health Treatment Plan from your GP, you can claim a Medicare rebate of $145.25 per session, up to 10 per calendar year.</p>
+                    <p>Sessions are $260. With a Mental Health Treatment Plan from your GP, you can claim a Medicare rebate of $149.05 per session, up to 10 per calendar year.</p>
                     <p style="margin-top: 0.75rem;">Eating Disorder Treatment and Management Plans allow up to 40 rebated sessions per year.</p>
                 </div>
                 <div class="info-card">
@@ -556,6 +638,10 @@
             <div class="booking-note">
                 You can <a href="https://pendulumpsychology.com.au/booking">book directly online</a>. My calendar shifts around a bit depending on client needs, so if nothing suits or availability is limited, you're welcome to reach out to Melissa at <a href="mailto:pendulumpsychology@gmail.com">pendulumpsychology@gmail.com</a> and she can help find a time.
             </div>
+
+            <div class="crisis-note">
+                <strong>I'm not a crisis service.</strong> If you or someone else is in immediate danger, call 000. For urgent support, call Access Mental Health ACT on 1800 629 354 or Lifeline on 13 11 14.
+            </div>
         </div>
     </section>
 
@@ -564,6 +650,16 @@
             <div class="section-label">Common questions</div>
             <h2 class="section-heading">Things people ask</h2>
             <div class="faq-list">
+
+                <div class="faq-item">
+                    <button class="faq-question">Will you give me strategies?
+                        <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>My focus is on understanding what's driving the problem, rather than teaching techniques to manage it. If strategies have helped you, you don't have to give them up.</p>
+                        <p>Many people find that once they understand what's underneath, they don't need to manage things as much.</p>
+                    </div>
+                </div>
 
                 <div class="faq-item">
                     <button class="faq-question">Can you fix me?
@@ -577,31 +673,21 @@
                 </div>
 
                 <div class="faq-item">
-                    <button class="faq-question">What if my problems are too small for therapy?
+                    <button class="faq-question">My GP suggested I come. Do I need to know what I want?
                         <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
                     </button>
                     <div class="faq-answer">
-                        <p>Most people feel this way at some point. There's a voice that says "other people have real problems." I think that voice comes from a culture that tells us to take up less space with our pain.</p>
-                        <p>If therapy were only for people in the worst possible situation, it would be available to almost nobody. And acknowledging that you're struggling doesn't take anything from anyone else. We adapt to our environment. Something that looks small from the outside can be sitting heavy on you, and that matters.</p>
+                        <p>No. Plenty of people arrive unsure. But something made you follow through and book, and working out what that was is a good place to start. I'll ask what you want for yourself, and we'll take it from there.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
-                    <button class="faq-question">What if my problems are too complex?
+                    <button class="faq-question">What if my problems are too small, or too complex, for therapy?
                         <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
                     </button>
                     <div class="faq-answer">
-                        <p>Complex doesn't mean impossible. It might take longer. The path won't be straight. But you don't have to untangle everything before you start. You just start, and we work with what shows up.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">Does going to therapy mean something is wrong with me?
-                        <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Everyone runs into pain. Strong feelings in hard situations are normal. We're also good at distancing ourselves from that pain, which works until it doesn't.</p>
-                        <p>Being willing to look at yourself honestly takes a kind of nerve that doesn't get enough credit. That doesn't sound like weakness to me.</p>
+                        <p>Something that looks small from the outside can still sit heavily on you, and that matters. Acknowledging that you're struggling doesn't take anything away from anyone else.</p>
+                        <p>Complex doesn't mean impossible either. It might take longer, and the path won't be straight. You don't have to untangle everything before you start.</p>
                     </div>
                 </div>
 
@@ -610,7 +696,7 @@
                         <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
                     </button>
                     <div class="faq-answer">
-                        <p>Depends on you. Some people come for a few sessions around something specific. Others stay longer because they find the ongoing space useful. The frequency matters too: too close together and there's no time to sit with things, too far apart and you lose the thread. We'll figure it out as we go.</p>
+                        <p>It depends on you. Some people come for a few sessions around something specific. Others stay longer because they find the ongoing space useful. How often we meet matters too: too close together and there's no time to sit with things, too far apart and it's easy to lose the thread. We'll work it out as we go.</p>
                     </div>
                 </div>
 
@@ -619,8 +705,16 @@
                         <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
                     </button>
                     <div class="faq-answer">
-                        <p>Worth saying that therapy can feel worse before it feels better, especially when you're going near things you've been avoiding. That discomfort can actually mean something is happening.</p>
-                        <p>But if it just feels stuck, I want to hear that. It's useful to talk about openly. And if this isn't the right fit, that's fine. Different people need different things, and sometimes it takes a couple of tries to find the right match.</p>
+                        <p>Therapy can feel harder before it feels better, especially when you're getting close to things you've been avoiding. But if it feels stuck, tell me. That's useful to talk about. And if this isn't the right fit, that's fine. Sometimes it takes a couple of tries to find the right person.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">Do you record sessions?
+                        <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Only if you agree. As part of my ongoing training, I sometimes ask clients whether I can video-record a session to review with my supervisor. It's entirely optional, saying no won't affect your care in any way, and you can change your mind at any time, including after the session.</p>
                     </div>
                 </div>
 
@@ -629,7 +723,7 @@
                         <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
                     </button>
                     <div class="faq-answer">
-                        <p>Yes. Three exceptions: if you consent to sharing information (like a letter to your GP), if I believe someone is at risk of harm, or if records are subpoenaed in legal proceedings. Outside of those, what you say stays between us.</p>
+                        <p>Yes. There are three exceptions: if you consent to sharing information (like a letter to your GP), if I believe someone is at risk of serious harm, or if records are subpoenaed in legal proceedings. Outside of those, what you say stays between us.</p>
                     </div>
                 </div>
 

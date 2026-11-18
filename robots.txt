@@ -1,3 +1,4 @@
 User-agent: *
-Disallow: 
+Disallow: /resources/
+Disallow: /assets/*.pdf
 Sitemap: https://pendulumpsychology.com.au/sitemap.xml

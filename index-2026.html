@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WNQFJVGM');</script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0">
+    <title>Pendulum Psychology | David O'Donohue, Clinical Psychologist</title>
+    <meta name="description" content="Clinical psychology in Canberra. A safe, non-judgemental space to explore your inner world. David O'Donohue | Deakin, ACT.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="alternate" href="https://pendulumpsychology.com.au/" hreflang="en-AU">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="https://pendulumpsychology.com.au/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://pendulumpsychology.com.au/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://pendulumpsychology.com.au/favicon-16x16.png">
+    <link rel="manifest" href="https://pendulumpsychology.com.au/site.webmanifest">
+    <link rel="mask-icon" href="https://pendulumpsychology.com.au/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#122C2E">
+    <meta name="theme-color" content="#122C2E">
+
+    <meta property="og:locale" content="en_AU">
+    <meta property="og:title" content="Pendulum Psychology | David O'Donohue, Clinical Psychologist">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pendulumpsychology.com.au/">
+    <meta property="og:image" content="https://pendulumpsychology.com.au/android-chrome-512x512.png">
+    <meta property="og:description" content="Clinical psychologist David O'Donohue offers therapy for adults in Canberra and via telehealth. A safe, non-judgemental space to explore your inner world at your own pace.">
+    <meta property="og:site_name" content="Pendulum Psychology">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Pendulum Psychology",
+        "email": "pendulumpsychology@gmail.com",
+        "image": "https://pendulumpsychology.com.au/android-chrome-512x512.png",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Unit 5, 10 Thesiger Court",
+            "addressLocality": "Deakin",
+            "postalCode": "2600"
+        },
+        "url": "https://pendulumpsychology.com.au/",
+        "priceRange": "$260",
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Thursday", "Friday"],
+                "opens": "10:00",
+                "closes": "16:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday"],
+                "opens": "10:00",
+                "closes": "15:00"
+            }
+        ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Libre+Franklin:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #F7F4ED;
+            --cream-dark: #EDE8DF;
+            --teal-deepest: #122C2E;
+            --teal-dark: #17474A;
+            --teal-mid: #1B6B6E;
+            --teal-accent: #238C8F;
+            --teal-light: #7AB3B5;
+            --teal-pale: rgba(27, 107, 110, 0.06);
+            --text-dark: #1A2C2D;
+            --text-body: #4A6062;
+            --text-light: #7A9496;
+
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Libre Franklin', system-ui, sans-serif;
+
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 3rem;
+            --space-xl: 5rem;
+            --space-2xl: 8rem;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: var(--font-body);
+            font-weight: 300;
+            color: var(--text-dark);
+            background-color: var(--cream);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 1.25rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+        }
+        nav.scrolled {
+            background: rgba(247, 244, 237, 0.95);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 1px 0 rgba(26, 44, 45, 0.06);
+            padding: 0.9rem 2rem;
+        }
+        .nav-brand {
+            display: flex; align-items: center; gap: 0.6rem;
+            text-decoration: none; color: var(--teal-deepest);
+        }
+        .nav-brand svg { width: 28px; height: 28px; }
+        .nav-brand-text {
+            font-family: var(--font-display); font-size: 1.25rem;
+            font-weight: 500; letter-spacing: 0.01em;
+        }
+        .nav-links {
+            display: flex; gap: 2rem; align-items: center; list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none; color: var(--text-body);
+            font-size: 0.85rem; font-weight: 400; letter-spacing: 0.03em;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--teal-mid); }
+        .nav-links .nav-cta {
+            background: var(--teal-dark); color: var(--cream);
+            padding: 0.55rem 1.25rem; border-radius: 4px;
+            font-size: 0.8rem; letter-spacing: 0.05em; font-weight: 400;
+            transition: background 0.3s ease; white-space: nowrap;
+        }
+        .nav-links .nav-cta:hover { background: var(--teal-mid); color: var(--cream); }
+        .nav-toggle {
+            display: none; flex-direction: column; gap: 5px;
+            background: none; border: none; cursor: pointer; padding: 4px;
+        }
+        .nav-toggle span {
+            display: block; width: 24px; height: 2px; background: var(--teal-deepest);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            padding: var(--space-2xl) 2rem var(--space-xl);
+        }
+        .hero-inner {
+            max-width: 1100px; margin: 0 auto; width: 100%;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl); align-items: center;
+        }
+        .hero-text {
+            opacity: 0; transform: translateY(20px);
+            animation: fadeUp 0.9s ease forwards; animation-delay: 0.2s;
+        }
+        .hero-text h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+            font-weight: 400; line-height: 1.2; color: var(--teal-deepest);
+            margin-bottom: var(--space-md);
+        }
+        .hero-text h1 em { font-style: italic; color: var(--teal-mid); }
+        .hero-text p {
+            font-size: 1.05rem; color: var(--text-body);
+            max-width: 480px; margin-bottom: var(--space-lg); line-height: 1.8;
+        }
+        .hero-photo {
+            display: flex; justify-content: center;
+            opacity: 0; transform: translateY(20px);
+            animation: fadeUp 0.9s ease forwards; animation-delay: 0.45s;
+        }
+        .photo-frame {
+            width: 340px; height: 420px;
+            border-radius: 200px 200px 16px 16px;
+            overflow: hidden; background: var(--cream-dark);
+        }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+        .photo-placeholder {
+            width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 0.5rem;
+            color: var(--text-light); font-size: 0.8rem;
+            background: linear-gradient(160deg, var(--cream-dark) 0%, #E3DED5 100%);
+        }
+        .photo-placeholder svg { width: 48px; height: 48px; opacity: 0.4; }
+
+        .btn-primary {
+            display: inline-block; background: var(--teal-dark); color: var(--cream);
+            padding: 0.85rem 2rem; text-decoration: none; border-radius: 4px;
+            font-family: var(--font-body); font-size: 0.85rem; font-weight: 400;
+            letter-spacing: 0.06em; white-space: nowrap;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        .btn-primary:hover { background: var(--teal-mid); transform: translateY(-1px); }
+        .btn-secondary {
+            display: inline-block; color: var(--text-body); text-decoration: none;
+            font-size: 0.85rem; font-weight: 400; letter-spacing: 0.03em;
+            padding: 0.85rem 0; margin-left: 1.5rem;
+            border-bottom: 1px solid transparent;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+        .btn-secondary:hover { color: var(--teal-mid); border-bottom-color: var(--teal-mid); }
+
+        /* SECTIONS */
+        section { padding: var(--space-xl) 2rem; }
+        .section-inner { max-width: 760px; margin: 0 auto; }
+        .section-inner.wide { max-width: 1000px; }
+        .section-label {
+            font-family: var(--font-body); font-size: 0.7rem; font-weight: 500;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            color: var(--teal-mid); margin-bottom: var(--space-sm);
+        }
+        .section-heading {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            font-weight: 400; line-height: 1.25;
+            margin-bottom: var(--space-lg); color: var(--teal-deepest);
+        }
+        .section-heading em { font-style: italic; color: var(--teal-mid); }
+        .body-text {
+            font-size: 1rem; color: var(--text-body);
+            line-height: 1.85; margin-bottom: var(--space-md);
+        }
+        .body-text:last-child { margin-bottom: 0; }
+        .reveal {
+            opacity: 0; transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* WHAT BRINGS YOU HERE */
+        .brings-you { background: var(--cream); border-top: 1px solid rgba(26, 44, 45, 0.06); }
+
+        /* HOW I WORK */
+        .how-i-work {
+            background: white;
+            border-top: 1px solid rgba(26, 44, 45, 0.06);
+            border-bottom: 1px solid rgba(26, 44, 45, 0.06);
+        }
+        .approach-points {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: var(--space-lg); margin-top: var(--space-lg);
+        }
+        .approach-point { padding: var(--space-md) 0; }
+        .approach-point h3 {
+            font-family: var(--font-display); font-size: 1.3rem;
+            font-weight: 500; color: var(--teal-deepest); margin-bottom: 0.75rem;
+        }
+        .approach-point p { font-size: 0.92rem; color: var(--text-body); line-height: 1.8; }
+
+        /* ABOUT */
+        .about { background: var(--cream); }
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1.4fr;
+            gap: var(--space-xl); align-items: start;
+        }
+        .about-photo {
+            width: 100%; aspect-ratio: 3/4; border-radius: 8px;
+            overflow: hidden; background: var(--cream-dark);
+        }
+        .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .about-content .section-heading { margin-bottom: var(--space-md); }
+
+        /* PRACTICAL */
+        .practical { background: white; border-top: 1px solid rgba(26, 44, 45, 0.06); }
+        .info-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 2rem; margin-top: var(--space-lg);
+        }
+        .info-card { padding: var(--space-md); background: var(--cream); border-radius: 8px; }
+        .info-card h3 {
+            font-family: var(--font-display); font-size: 1.15rem;
+            font-weight: 500; color: var(--teal-deepest); margin-bottom: 0.75rem;
+        }
+        .info-card p, .info-card li { font-size: 0.9rem; color: var(--text-body); line-height: 1.75; }
+        .info-card ul { list-style: none; padding: 0; }
+        .info-card ul li { padding: 0.2rem 0; }
+        .info-card ul li::before {
+            content: ''; display: inline-block; width: 4px; height: 4px;
+            background: var(--teal-light); border-radius: 50%;
+            margin-right: 0.6rem; vertical-align: middle;
+        }
+        .info-card a { color: var(--teal-mid); text-decoration: none; }
+        .info-card a:hover { text-decoration: underline; }
+
+        .booking-note {
+            margin-top: 2rem;
+            padding: var(--space-md) var(--space-lg);
+            background: var(--teal-pale);
+            border-radius: 8px;
+            border-left: 3px solid var(--teal-light);
+            font-size: 0.92rem;
+            color: var(--text-body);
+            line-height: 1.8;
+        }
+        .booking-note a { color: var(--teal-mid); text-decoration: none; }
+        .booking-note a:hover { text-decoration: underline; }
+
+        /* FAQ */
+        .faq { background: var(--cream); border-top: 1px solid rgba(26, 44, 45, 0.06); }
+        .faq-list { margin-top: var(--space-lg); }
+        .faq-item { border-bottom: 1px solid rgba(26, 44, 45, 0.08); }
+        .faq-question {
+            width: 100%; background: none; border: none; padding: 1.25rem 0;
+            display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; font-family: var(--font-display); font-size: 1.15rem;
+            font-weight: 500; color: var(--teal-deepest); text-align: left;
+            line-height: 1.4; transition: color 0.3s ease;
+        }
+        .faq-question:hover { color: var(--teal-mid); }
+        .faq-icon {
+            width: 20px; height: 20px; flex-shrink: 0; margin-left: 1rem;
+            transition: transform 0.3s ease; color: var(--text-light);
+        }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; }
+        .faq-item.active .faq-answer { max-height: 600px; padding-bottom: 1.25rem; }
+        .faq-answer p {
+            font-size: 0.95rem; color: var(--text-body);
+            line-height: 1.85; margin-bottom: 0.75rem;
+        }
+        .faq-answer p:last-child { margin-bottom: 0; }
+
+        /* DIVERSITY */
+        .diversity-note {
+            margin-top: var(--space-lg); padding: var(--space-md) var(--space-lg);
+            background: rgba(27, 107, 110, 0.04); border-radius: 8px;
+            border-left: 3px solid var(--teal-light);
+        }
+        .diversity-note p { font-size: 0.9rem; color: var(--text-body); line-height: 1.8; }
+
+        /* FINAL CTA */
+        .final-cta {
+            background: var(--teal-deepest); color: var(--cream);
+            text-align: center; padding: var(--space-xl) 2rem;
+        }
+        .final-cta .section-heading { color: var(--cream); }
+        .final-cta .section-heading em { color: var(--teal-light); }
+        .final-cta .body-text { color: rgba(247, 244, 237, 0.65); max-width: 520px; margin: 0 auto var(--space-lg); }
+        .final-cta .btn-primary { background: var(--teal-mid); color: white; }
+        .final-cta .btn-primary:hover { background: var(--teal-accent); }
+
+        /* FOOTER */
+        footer {
+            background: var(--teal-deepest); border-top: 1px solid rgba(247, 244, 237, 0.06);
+            padding: var(--space-lg) 2rem; color: rgba(247, 244, 237, 0.4); font-size: 0.8rem;
+        }
+        .footer-inner {
+            max-width: 1000px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: start; gap: 2rem;
+        }
+        .footer-col h4 {
+            font-family: var(--font-display); font-size: 0.95rem; font-weight: 500;
+            color: rgba(247, 244, 237, 0.65); margin-bottom: 0.75rem;
+        }
+        .footer-col p, .footer-col a { line-height: 1.8; color: rgba(247, 244, 237, 0.4); }
+        .footer-col a { text-decoration: none; transition: color 0.3s ease; }
+        .footer-col a:hover { color: var(--teal-light); }
+        .footer-acknowledgement {
+            border-top: 1px solid rgba(247, 244, 237, 0.06);
+            max-width: 1000px; margin: var(--space-md) auto 0;
+            padding-top: var(--space-md); font-size: 0.78rem;
+            line-height: 1.7; color: rgba(247, 244, 237, 0.25);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-inner { grid-template-columns: 1fr; gap: var(--space-lg); text-align: center; }
+            .hero-text p { margin-left: auto; margin-right: auto; }
+            .hero-photo { order: -1; }
+            .photo-frame { width: 260px; height: 320px; }
+            .approach-points { grid-template-columns: 1fr; gap: var(--space-md); }
+            .about-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+            .about-photo { max-width: 300px; margin: 0 auto; }
+            .info-grid { grid-template-columns: 1fr; gap: 1rem; }
+            .footer-inner { flex-direction: column; }
+            .nav-links {
+                display: none; position: absolute; top: 100%; left: 0; right: 0;
+                flex-direction: column; background: rgba(247, 244, 237, 0.98);
+                backdrop-filter: blur(12px); padding: 1rem 1.25rem 1.5rem;
+                gap: 0.75rem; box-shadow: 0 4px 12px rgba(26, 44, 45, 0.06);
+            }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: flex; }
+            .hero { min-height: auto; padding: 7rem 1.25rem var(--space-lg); }
+            section { padding: var(--space-lg) 1.25rem; }
+            .hero-text h1 { font-size: 2rem; }
+            .hero .btn-secondary { display: block; margin-left: 0; margin-top: 0.5rem; }
+            .diversity-note, .booking-note { padding: var(--space-md); }
+        }
+
+        /* Grain overlay */
+        body::before {
+            content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999; opacity: 0.02;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat; background-size: 256px 256px;
+        }
+    </style>
+</head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FTF6SY9Y3J"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FTF6SY9Y3J');
+</script>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WNQFJVGM"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <nav id="nav">
+        <a href="#" class="nav-brand">
+            <span class="nav-brand-text">Pendulum Psychology</span>
+        </a>
+        <button class="nav-toggle" aria-label="Toggle menu" id="navToggle">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#how-i-work">How I Work</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#practical">Details</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="https://pendulumpsychology.com.au/booking" class="nav-cta">Book a Session</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <h1>You don't need to have it <em>figured out</em> before you walk in.</h1>
+                <p>Therapy can be a place where you don't have to perform wellness, have the right words, or know what you need. You can just show up.</p>
+                <div>
+                    <a href="https://pendulumpsychology.com.au/booking" class="btn-primary">Book a Session</a>
+                    <a href="#how-i-work" class="btn-secondary">Learn how I work</a>
+                </div>
+            </div>
+            <div class="hero-photo">
+                <div class="photo-frame">
+                    <img src="https://pendulumpsychology.com.au/assets/profile1.webp" alt="David O'Donohue, Clinical Psychologist in Canberra">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="brings-you" id="brings-you">
+        <div class="section-inner reveal">
+            <div class="section-label">What brings people here</div>
+            <h2 class="section-heading">Sometimes it's a specific thing. <em>Often it isn't.</em></h2>
+            <p class="body-text">A relationship that keeps going the same way. Anxiety that runs your day. A loss that won't settle. Or something harder to pin down: a flatness, a restlessness, a quiet feeling of being disconnected from yourself.</p>
+            <p class="body-text">You might notice contradictions. Part of you feels confident, another part doesn't buy it. You tell people you're fine, but your chest is tight. You push people away and want them closer at the same time.</p>
+            <p class="body-text">These aren't signs of brokenness. They're usually pointing at something. You don't need a name for it before you come in.</p>
+        </div>
+    </section>
+
+    <section class="how-i-work" id="how-i-work">
+        <div class="section-inner wide reveal">
+            <div class="section-label">How I work</div>
+            <h2 class="section-heading">There's no script and no <em>predetermined destination.</em></h2>
+            <p class="body-text">I work without a fixed structure. I pay attention to what you say and how you say it, and I'm curious about the things that are harder to say. I won't push you into territory you're not ready for. But if I notice something in the room, I'm not going to pretend it isn't there.</p>
+            <p class="body-text">People change in different ways. Sometimes it comes from understanding something about yourself that you couldn't see before. Sometimes it comes from having a different experience: discovering, in the room, that you can feel something you've been avoiding and survive it. That your defences don't have to grip so tight. Those two things tend to feed each other.</p>
+            <p class="body-text">I think there's often a part of people that already knows what it needs, and a part that's afraid of it. A lot of what happens in therapy happens in that tension. I try to stay open to both sides without rushing toward a resolution.</p>
+
+            <div class="approach-points">
+                <div class="approach-point reveal">
+                    <h3>Safety comes first</h3>
+                    <p>Not much happens without it. I try to be someone who won't be thrown by what you bring and who has no agenda about where you should end up. Someone who can sit with you in the hard parts without rushing to make them better.</p>
+                </div>
+                <div class="approach-point reveal">
+                    <h3>Understanding, not instruction</h3>
+                    <p>I'm not here to teach you what to think or do. I'm here to help you get closer to what you actually want, and to what's been in the way. We figure that out together.</p>
+                </div>
+                <div class="approach-point reveal">
+                    <h3>Getting to know your inner world</h3>
+                    <p>Anxiety that kept you alert. Numbness that got you through something. A harsh inner voice trying to keep you in line. These started as protection. The work isn't about me making sense of them for you. It's about you becoming familiar with them, so they don't have to run things from the background.</p>
+                </div>
+                <div class="approach-point reveal">
+                    <h3>Feeling it matters</h3>
+                    <p>Pain that gets avoided doesn't go anywhere. It stays and influences things. When difficult feelings are finally allowed rather than fought, they tend to move through on their own. That can't be forced, and it doesn't happen on a schedule.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="section-inner wide reveal">
+            <div class="about-grid">
+                <div>
+                    <div class="about-photo">
+                        <img src="https://pendulumpsychology.com.au/assets/profile2.webp" alt="David O'Donohue, Clinical Psychologist in Canberra">
+                    </div>
+                </div>
+                <div class="about-content">
+                    <div class="section-label">About me</div>
+                    <h2 class="section-heading">David O'Donohue</h2>
+                    <p class="body-text">I'm a clinical psychologist in Deakin, Canberra. My thinking draws on psychodynamic and relational ideas. In practice, that means I'm interested in how your past shows up in your present. Not to dwell on history for its own sake, but because what you're carrying from back then is usually affecting things now.</p>
+                    <p class="body-text">I don't follow one framework religiously. I've learned from a few different traditions, but when I'm in the room I try to let go of theory and actually see the person in front of me. Everyone is different. I'd rather see you clearly than fit you into a model.</p>
+                    <p class="body-text">Some people want support and someone to talk to who won't judge them. Some want to go deeper, even when that's uncomfortable. I can work either way, and most people move between the two over time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="practical" id="practical">
+        <div class="section-inner wide reveal">
+            <div class="section-label">Practical details</div>
+            <h2 class="section-heading">What you need to know</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Fees</h3>
+                    <p>Sessions are $260. With a Mental Health Treatment Plan from your GP, you can claim a Medicare rebate of $145.25 per session, up to 10 per calendar year.</p>
+                    <p style="margin-top: 0.75rem;">Eating Disorder Treatment and Management Plans allow up to 40 rebated sessions per year.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Hours &amp; Location</h3>
+                    <ul>
+                        <li>Monday: 10am - 3pm</li>
+                        <li>Thursday: 10am - 4pm</li>
+                        <li>Friday: 10am - 4pm</li>
+                        <li>Telehealth available</li>
+                    </ul>
+                    <p style="margin-top: 0.75rem;"><a href="https://www.google.com/maps/search/?api=1&query=Lantern+Psychology+Centre">Lantern Psychology Centre</a><br>Unit 5, 10 Thesiger Court<br>Deakin, ACT 2600</p>
+                </div>
+                <div class="info-card">
+                    <h3>Good to know</h3>
+                    <ul>
+                        <li>Adult clients (18+) only</li>
+                        <li>No assessments or reports</li>
+                        <li>Private &amp; Medicare-rebated</li>
+                        <li>Self-managed NDIS accepted</li>
+                        <li>24hr cancellation policy</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="booking-note">
+                You can <a href="https://pendulumpsychology.com.au/booking">book directly online</a>. My calendar shifts around a bit depending on client needs, so if nothing suits or availability is limited, you're welcome to reach out to Melissa at <a href="mailto:pendulumpsychology@gmail.com">pendulumpsychology@gmail.com</a> and she can help find a time.
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="section-inner reveal">
+            <div class="section-label">Common questions</div>
+            <h2 class="section-heading">Things people ask</h2>
+            <div class="faq-list">
+
+                <div class="faq-item">
+                    <button class="faq-question">Can you fix me?
+                        <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>I get why someone would want that. We're often told our emotional responses are wrong somehow, or too much, or not enough. Wanting to feel whole makes sense.</p>
+                        <p>But if I "fixed" you, that would mean something was broken, and I don't think that's what's going on. What I see more often is that people have learned to reject their own feelings. Sometimes a parent couldn't handle emotion. Sometimes the culture around you told you to push through it.</p>
+                        <p>Think about hunger. If you tried to override it or pretend it wasn't there, you'd miss what it was telling you. Emotions work in a similar way. I can't fix you. But I can sit with you while you work out what yours have been trying to say.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">What if my problems are too small for therapy?
+                        <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Most people feel this way at some point. There's a voice that says "other people have real problems." I think that voice comes from a culture that tells us to take up less space with our pain.</p>
+                        <p>If therapy were only for people in the worst possible situation, it would be available to almost nobody. And acknowledging that you're struggling doesn't take anything from anyone else. We adapt to our environment. Something that looks small from the outside can be sitting heavy on you, and that matters.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">What if my problems are too complex?
+                        <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Complex doesn't mean impossible. It might take longer. The path won't be straight. But you don't have to untangle everything before you start. You just start, and we work with what shows up.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">Does going to therapy mean something is wrong with me?
+                        <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Everyone runs into pain. Strong feelings in hard situations are normal. We're also good at distancing ourselves from that pain, which works until it doesn't.</p>
+                        <p>Being willing to look at yourself honestly takes a kind of nerve that doesn't get enough credit. That doesn't sound like weakness to me.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">How long does therapy go for?
+                        <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Depends on you. Some people come for a few sessions around something specific. Others stay longer because they find the ongoing space useful. The frequency matters too: too close together and there's no time to sit with things, too far apart and you lose the thread. We'll figure it out as we go.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">What if it doesn't feel like it's working?
+                        <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Worth saying that therapy can feel worse before it feels better, especially when you're going near things you've been avoiding. That discomfort can actually mean something is happening.</p>
+                        <p>But if it just feels stuck, I want to hear that. It's useful to talk about openly. And if this isn't the right fit, that's fine. Different people need different things, and sometimes it takes a couple of tries to find the right match.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">Is what I say kept confidential?
+                        <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes. Three exceptions: if you consent to sharing information (like a letter to your GP), if I believe someone is at risk of harm, or if records are subpoenaed in legal proceedings. Outside of those, what you say stays between us.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="diversity-note">
+                <p>I welcome clients of all backgrounds, identities, and relationship structures, including LGBTQIA+ individuals, polyamorous and non-monogamous relationships, the kink community, sex workers, and people of all cultural, religious, and political backgrounds. All of who you are is welcome here.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="section-inner reveal" style="text-align: center;">
+            <h2 class="section-heading">If this sounds right, <em>or if you're still not sure</em></h2>
+            <p class="body-text">You don't have to know whether this is the right fit before you start. Sometimes you only find out by trying.</p>
+            <a href="https://pendulumpsychology.com.au/booking" class="btn-primary">Book a Session</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p><a href="mailto:pendulumpsychology@gmail.com">pendulumpsychology@gmail.com</a><br>Fax: +61 2 9182 5418</p>
+            </div>
+            <div class="footer-col">
+                <h4>Location</h4>
+                <p><a href="https://www.google.com/maps/search/?api=1&query=Lantern+Psychology+Centre">Lantern Psychology Centre</a><br>Unit 5, 10 Thesiger Court<br>Deakin, ACT 2600</p>
+            </div>
+            <div class="footer-col">
+                <h4>Registration</h4>
+                <p>Provider: 6041523H<br>AHPRA: PSY0001717545<br>ABN: 34 312 816 928<br><a href="https://pendulumpsychology.com.au/privacy">Privacy Policy</a></p>
+            </div>
+        </div>
+        <div class="footer-acknowledgement">
+            I acknowledge the Ngunnawal people as the traditional custodians of the land on which I practise, and pay my respects to their elders past, present, and emerging.
+        </div>
+    </footer>
+
+    <script>
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const wasActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!wasActive) item.classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) window.scrollTo({ top: target.offsetTop - nav.offsetHeight, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
