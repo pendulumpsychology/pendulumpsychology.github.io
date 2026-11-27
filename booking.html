@@ -1,4 +1,17 @@
 <!DOCTYPE html>
+<!--
+  booking.html: the "Book a Session" page of pendulumpsychology.com.au.
+  Clients first choose Standard hours or Extended hours; the matching Halaxy booking
+  widget then loads into the iframe below the choice cards.
+  - Standard hours: Halaxy location "Pendulum Psychology (Deakin)", ID 837311.
+  - Extended hours: Halaxy location "Pendulum Psychology (Deakin - Extended Hours)", ID 1392501.
+    Same room and Medicare Location ID as Deakin; open Monday 5-7pm and Friday 7-9am every
+    second week (the weeks David doesn't have the children).
+  Fees are enforced in Halaxy, not here: each Medicare fee has a location-level $400 price for
+  the extended location, and a practice-wide price of $260 that rises to $300 on 1 Feb 2027.
+  This page only displays those fees; keep the numbers below in step with Halaxy.
+  Links can open an option directly with #standard or #extended.
+-->
 <html lang="en-AU">
 <head>
     <!-- Google Tag Manager -->
@@ -48,12 +61,12 @@
         "openingHoursSpecification": [
             {
                 "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Thursday", "Friday"],
+                "dayOfWeek": ["Monday", "Thursday", "Friday"],
                 "opens": "10:00",
-                "closes": "15:00"
+                "closes": "16:00"
             }
         ],
-        "priceRange": "$260",
+        "priceRange": "$260-$400",
         "potentialAction": {
             "@type": "ScheduleAction",
             "target": {
@@ -223,6 +236,40 @@
             line-height: 1.7;
         }
 
+        /* HOURS CHOICE: two cards that pick which Halaxy widget loads */
+        .hours-choice { margin-bottom: 2rem; }
+        .choice-heading {
+            font-family: var(--font-display); font-size: 1.4rem; font-weight: 500;
+            color: var(--teal-deepest); margin-bottom: 1rem;
+        }
+        .choice-grid {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem;
+        }
+        .choice-card {
+            display: flex; flex-direction: column; gap: 0.35rem; text-align: left;
+            padding: 1.4rem 1.5rem; background: white; cursor: pointer;
+            border: 1px solid rgba(26, 44, 45, 0.12); border-radius: 8px;
+            font-family: var(--font-body); color: var(--text-dark);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .choice-card:hover { border-color: var(--teal-mid); }
+        .choice-card:focus-visible { outline: 2px solid var(--teal-mid); outline-offset: 2px; }
+        .choice-card[aria-pressed="true"] {
+            border-color: var(--teal-dark); box-shadow: inset 0 0 0 1px var(--teal-dark);
+            background: var(--teal-pale);
+        }
+        .choice-title {
+            font-family: var(--font-display); font-size: 1.3rem; font-weight: 500;
+            color: var(--teal-deepest);
+        }
+        .choice-when { font-size: 0.9rem; color: var(--text-body); line-height: 1.6; }
+        .choice-fee { font-size: 0.95rem; font-weight: 500; color: var(--teal-dark); margin-top: 0.4rem; }
+        .choice-action { font-size: 0.8rem; letter-spacing: 0.04em; color: var(--teal-mid); margin-top: 0.6rem; }
+        .choice-note {
+            font-size: 0.85rem; color: var(--text-body); line-height: 1.7;
+            max-width: 640px; margin-top: 1rem;
+        }
+
         /* IFRAME CONTAINER */
         .iframe-container {
             background: white;
@@ -277,6 +324,7 @@
             .nav-toggle { display: flex; }
             .booking-page { padding: 6rem 1.25rem 1.5rem; }
             .booking-notes { flex-direction: column; gap: 1rem; }
+            .choice-grid { grid-template-columns: minmax(0, 1fr); }
             .iframe-container iframe { height: 600px; }
             .footer-inner { flex-direction: column; }
         }
@@ -329,7 +377,7 @@
     <main class="booking-page">
         <div class="booking-header">
             <h1>Book a session</h1>
-            <p>Sessions are $260. Payment is taken when you book. If you have a valid Mental Health Treatment Plan from your GP, you can claim a Medicare rebate of $149.05 after the session.</p>
+            <p>Sessions in standard hours are <span class="js-standard-fee">$260</span><span class="js-fee-rise"> (rising to $300 from 1 February 2027)</span>, and sessions in extended hours are $400. Payment is taken when you book. If you have a valid Mental Health Treatment Plan from your GP, you can claim a Medicare rebate of $149.05 after the session, whichever time you choose.</p>
             <p>If nothing suits below, or availability is limited, reach out to Melissa at <a href="mailto:pendulumpsychology@gmail.com">pendulumpsychology@gmail.com</a> and she can help find a time.</p>
         </div>
 
@@ -348,12 +396,32 @@
             </div>
         </div>
 
-        <div class="iframe-container">
+        <section class="hours-choice" aria-labelledby="choiceHeading">
+            <h2 class="choice-heading" id="choiceHeading">Choose a time of day</h2>
+            <div class="choice-grid">
+                <button type="button" class="choice-card" data-booking="standard" aria-pressed="false" aria-controls="bookingFrameWrap">
+                    <span class="choice-title">Standard hours</span>
+                    <span class="choice-when">Monday, Thursday and Friday, 10am to 4pm</span>
+                    <span class="choice-fee"><span class="js-standard-fee">$260</span> per session</span>
+                    <span class="choice-action">See available times</span>
+                </button>
+                <button type="button" class="choice-card" data-booking="extended" aria-pressed="false" aria-controls="bookingFrameWrap">
+                    <span class="choice-title">Extended hours</span>
+                    <span class="choice-when">Monday 5pm to 7pm and Friday 7am to 9am, every second week</span>
+                    <span class="choice-fee">$400 per session</span>
+                    <span class="choice-action">See available times</span>
+                </button>
+            </div>
+            <p class="choice-note">Extended hours are early-morning and evening sessions for people who can't get away during the working day. There are only a few each fortnight, and they cost more because they're outside my usual hours.</p>
+            <noscript>
+                <p class="choice-note">Book in <a href="https://www.halaxy.com/book/widget/psychologist/mr-david-odonohue/724811/837311">standard hours</a> or <a href="https://www.halaxy.com/book/widget/psychologist/mr-david-odonohue/724811/1392501">extended hours</a>.</p>
+            </noscript>
+        </section>
+
+        <div class="iframe-container" id="bookingFrameWrap" hidden>
             <iframe
-                src="https://www.halaxy.com/book/widget/psychologist/mr-david-odonohue/724811/837311"
-                data-location-id="Deakin"
-                title="Book an appointment with David O'Donohue"
-                loading="lazy">
+                id="bookingFrame"
+                title="Book an appointment with David O'Donohue">
             </iframe>
         </div>
     </main>
@@ -385,6 +453,53 @@
         navLinks.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => navLinks.classList.remove('open'));
         });
+
+        // Halaxy booking widgets. 724811 is David's practitioner ID; the last number is the
+        // Halaxy location ID. Halaxy prices each location separately, so the extended widget
+        // always shows and charges $400.
+        const BOOKING_WIDGETS = {
+            standard: 'https://www.halaxy.com/book/widget/psychologist/mr-david-odonohue/724811/837311',
+            extended: 'https://www.halaxy.com/book/widget/psychologist/mr-david-odonohue/724811/1392501'
+        };
+
+        // Date the standard fee becomes $300 (Canberra time). Matches the Halaxy pricing
+        // block dated 01-Feb-2027 on the 80010 and 91167 fees.
+        const FEE_RISE_DATE = new Date('2027-02-01T00:00:00+11:00');
+
+        // Shows the standard fee that applies today in every .js-standard-fee element, and
+        // removes the "rising to $300" note (.js-fee-rise) once the rise has taken effect.
+        // Runs once on page load; the HTML defaults ($260 plus the note) are the pre-rise text.
+        function applyStandardFee() {
+            if (new Date() < FEE_RISE_DATE) return;
+            document.querySelectorAll('.js-standard-fee').forEach(el => { el.textContent = '$300'; });
+            document.querySelectorAll('.js-fee-rise').forEach(el => el.remove());
+        }
+
+        // Loads the Halaxy widget for `kind` ('standard' or 'extended') into the booking
+        // iframe, reveals the iframe, marks the matching choice card as pressed, and records
+        // the choice in the URL hash. Called by the choice cards and by the hash check on load.
+        function showBooking(kind, scrollIntoView) {
+            const url = BOOKING_WIDGETS[kind];
+            if (!url) return;
+            const frame = document.getElementById('bookingFrame');
+            const wrap = document.getElementById('bookingFrameWrap');
+            if (frame.getAttribute('src') !== url) frame.setAttribute('src', url);
+            wrap.hidden = false;
+            document.querySelectorAll('.choice-card').forEach(card => {
+                card.setAttribute('aria-pressed', String(card.dataset.booking === kind));
+            });
+            history.replaceState(null, '', '#' + kind);
+            if (scrollIntoView) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        document.querySelectorAll('.choice-card').forEach(card => {
+            card.addEventListener('click', () => showBooking(card.dataset.booking, true));
+        });
+
+        applyStandardFee();
+        // Open an option straight away when the page is linked as #standard or #extended.
+        const initialChoice = location.hash.replace('#', '');
+        if (BOOKING_WIDGETS[initialChoice]) showBooking(initialChoice, false);
     </script>
 </body>
 </html>
