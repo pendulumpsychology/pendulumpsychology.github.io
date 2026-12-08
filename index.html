@@ -3,6 +3,8 @@
   index.html: the home page of pendulumpsychology.com.au.
   Hours: standard Monday, Thursday and Friday 10am-4pm; extended hours Monday 5-7pm and Friday
   7-9am every second week, described in full on after-hours-psychologist-canberra.html.
+  "What brings people here" lists common presentations, framed as descriptions rather than a
+  guide to treatment; the "Is this for me?" section ends with a note for GPs on clinical scope.
   Fees: standard $260, rising to $300 on 1 Feb 2027 (switched automatically by the script at the
   bottom via .js-standard-fee / .js-fee-rise); extended $400. Keep in step with booking.html.
 -->
@@ -311,6 +313,10 @@
         .fit-list li { font-size: 0.92rem; color: var(--text-body); line-height: 1.75; padding: 0.35rem 0; }
         .fit-list li::before { content: ''; display: inline-block; width: 4px; height: 4px; background: var(--teal-light); border-radius: 50%; margin-right: 0.6rem; vertical-align: middle; }
         .fit-list a { color: var(--teal-mid); }
+        .presenting-list { margin: 0 0 var(--space-md); }
+        .presenting-list li { font-size: 1rem; }
+        .gp-note .fit-list { margin-top: 0.75rem; }
+        .gp-note strong { color: var(--teal-deepest); font-weight: 500; }
         .crisis-note {
             margin-top: var(--space-md); padding: var(--space-md) var(--space-lg);
             background: var(--cream-dark); border-radius: 8px; font-size: 0.9rem;
@@ -530,6 +536,20 @@
             <h2 class="section-heading">Something isn't working, <em>and you'd like it to be different.</em></h2>
             <p class="body-text">Anxiety that runs your day. Feeling flat, sad, or cut off, without being sure why. Relationships that keep ending the same way, or one that keeps going round the same pattern. A loss that's hard to talk about.</p>
             <p class="body-text">You might notice contradictions. You tell people you're fine, but your chest is tight. You push people away and want them closer at the same time.</p>
+            <p class="body-text">People often come to me with:</p>
+            <ul class="fit-list presenting-list">
+                <li>depression, or feeling flat and cut off</li>
+                <li>anxiety, panic and constant worry</li>
+                <li>physical symptoms without a clear medical cause, like tension, headaches or gut problems</li>
+                <li>relationship patterns that keep repeating</li>
+                <li>grief and loss</li>
+                <li>harsh self-criticism and low self-worth</li>
+                <li>the effects of a difficult childhood or trauma</li>
+                <li>long-standing difficulties sometimes called personality problems</li>
+                <li>eating difficulties</li>
+                <li>problems that haven't shifted with other therapy</li>
+            </ul>
+            <p class="body-text">These names describe what someone is struggling with, not what's causing it. Two people with "anxiety" can be anxious for very different reasons, and what helps one may not help the other. So I don't treat a diagnosis as a guide to what will help. We work out what's driving things for you.</p>
             <p class="body-text">You don't need the right words for it, or a diagnosis. Coming in and saying something isn't right is enough to start.</p>
         </div>
     </section>
@@ -602,6 +622,14 @@
                         <li>need support in a crisis (see below)</li>
                     </ul>
                 </div>
+            </div>
+            <div class="booking-note gp-note">
+                <strong>For GPs and other referrers.</strong> I see adults with a wide range of difficulties, including complex and long-standing ones. My role is psychological: I work with feelings, relationships and what's driving someone's distress. I don't provide medical oversight, prescribe, or monitor physical health.
+                <ul class="fit-list">
+                    <li>I'm happy to see people with psychosis, substance use problems or eating disorders when their medical care (medication, monitoring, physical health) is managed by their GP, psychiatrist or another team, they're stable enough to engage, and they want help with the emotional side.</li>
+                    <li>People who are acutely unwell, in crisis, or not yet under medical care for these are better seen first by a service that can manage that.</li>
+                    <li>I'm not the right fit for people at ongoing high risk of suicide, who need a service with crisis support and more frequent contact.</li>
+                </ul>
             </div>
         </div>
     </section>
