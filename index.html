@@ -1,4 +1,11 @@
 <!DOCTYPE html>
+<!--
+  index.html: the home page of pendulumpsychology.com.au.
+  Hours: standard Monday, Thursday and Friday 10am-4pm; extended hours Monday 5-7pm and Friday
+  7-9am every second week, described in full on after-hours-psychologist-canberra.html.
+  Fees: standard $260, rising to $300 on 1 Feb 2027 (switched automatically by the script at the
+  bottom via .js-standard-fee / .js-fee-rise); extended $400. Keep in step with booking.html.
+-->
 <html lang="en-AU">
 <head>
     <!-- Google Tag Manager -->
@@ -12,7 +19,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0">
     <title>Clinical Psychologist Canberra | David O'Donohue | Pendulum Psychology</title>
-    <meta name="description" content="David O'Donohue, clinical psychologist in Deakin, Canberra. In-depth, emotion-focused therapy for adults, in person or by telehealth. Medicare rebates available.">
+    <meta name="description" content="David O'Donohue, clinical psychologist in Deakin, Canberra. In-depth therapy for adults, in person or by telehealth, including after hours sessions in the evening and early morning. Medicare rebates available.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://pendulumpsychology.com.au/">
     <link rel="alternate" href="https://pendulumpsychology.com.au/" hreflang="en-AU">
@@ -50,9 +57,9 @@
             "postalCode": "2600",
             "addressCountry": "AU"
         },
-        "areaServed": "Canberra",
+        "areaServed": ["Canberra", "Australia"],
         "url": "https://pendulumpsychology.com.au/",
-        "priceRange": "$260",
+        "priceRange": "$260-$400",
         "founder": {
             "@type": "Person",
             "name": "David O'Donohue",
@@ -63,7 +70,19 @@
                 "@type": "OpeningHoursSpecification",
                 "dayOfWeek": ["Monday"],
                 "opens": "10:00",
-                "closes": "15:00"
+                "closes": "16:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday"],
+                "opens": "17:00",
+                "closes": "19:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Friday"],
+                "opens": "07:00",
+                "closes": "09:00"
             },
             {
                 "@type": "OpeningHoursSpecification",
@@ -273,6 +292,7 @@
         .approach-point p { font-size: 0.92rem; color: var(--text-body); line-height: 1.8; }
 
         /* SESSION + FIT (draft additions) */
+        .hero-facts a { color: inherit; }
         .hero-facts { font-size: 0.85rem !important; letter-spacing: 0.04em; color: var(--text-light) !important; margin-top: -0.5rem; }
         .mid-cta { margin-top: var(--space-md); }
         .session-steps { list-style: none; padding: 0; margin-top: var(--space-md); counter-reset: step; }
@@ -369,6 +389,7 @@
             line-height: 1.85; margin-bottom: 0.75rem;
         }
         .faq-answer p:last-child { margin-bottom: 0; }
+        .faq-answer a { color: var(--teal-mid); }
 
         /* DIVERSITY */
         .diversity-note {
@@ -489,7 +510,7 @@
             <div class="hero-text">
                 <h1>Clinical psychologist in Canberra, for when you want to understand <em>what's really going on.</em></h1>
                 <p>You don't need to have it figured out before you walk in. It's okay to come and ask for help, and work it out together.</p>
-                <p class="hero-facts">Deakin, ACT &middot; Telehealth &middot; Medicare rebates available</p>
+                <p class="hero-facts">Deakin, ACT &middot; Telehealth &middot; <a href="https://pendulumpsychology.com.au/after-hours-psychologist-canberra">After hours appointments</a> &middot; Medicare rebates available</p>
                 <div>
                     <a href="https://pendulumpsychology.com.au/booking" class="btn-primary">Book a Session</a>
                     <a href="#how-i-work" class="btn-secondary">Learn how I work</a>
@@ -610,17 +631,18 @@
             <div class="info-grid">
                 <div class="info-card">
                     <h3>Fees</h3>
-                    <p>Sessions are $260. With a Mental Health Treatment Plan from your GP, you can claim a Medicare rebate of $149.05 per session, up to 10 per calendar year.</p>
+                    <p>Sessions are <span class="js-standard-fee">$260</span><span class="js-fee-rise"> (rising to $300 from 1 February 2027)</span>, or $400 for <a href="https://pendulumpsychology.com.au/after-hours-psychologist-canberra">evening and early-morning sessions</a>. With a Mental Health Treatment Plan from your GP, you can claim a Medicare rebate of $149.05 per session, up to 10 per calendar year.</p>
                     <p style="margin-top: 0.75rem;">Eating Disorder Treatment and Management Plans allow up to 40 rebated sessions per year.</p>
                 </div>
                 <div class="info-card">
                     <h3>Hours &amp; Location</h3>
                     <ul>
-                        <li>Monday: 10am - 3pm</li>
+                        <li>Monday: 10am - 4pm</li>
                         <li>Thursday: 10am - 4pm</li>
                         <li>Friday: 10am - 4pm</li>
                         <li>Telehealth available</li>
                     </ul>
+                    <p style="margin-top: 0.75rem;"><a href="https://pendulumpsychology.com.au/after-hours-psychologist-canberra">Before and after work</a>: Monday 5pm - 7pm and Friday 7am - 9am, every second week.</p>
                     <p style="margin-top: 0.75rem;"><a href="https://www.google.com/maps/search/?api=1&query=Lantern+Psychology+Centre">Lantern Psychology Centre</a><br>Unit 5, 10 Thesiger Court<br>Deakin, ACT 2600</p>
                 </div>
                 <div class="info-card">
@@ -710,6 +732,15 @@
                 </div>
 
                 <div class="faq-item">
+                    <button class="faq-question">Can I see you before or after work?
+                        <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes. Every second week I have sessions on Monday evenings from 5pm to 7pm and Friday mornings from 7am to 9am, in person or by telehealth. They're $400 per session, and the Medicare rebate still applies. <a href="https://pendulumpsychology.com.au/after-hours-psychologist-canberra">More about after hours sessions</a>.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
                     <button class="faq-question">Do you record sessions?
                         <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>
                     </button>
@@ -787,6 +818,13 @@
                 if (!wasActive) item.classList.add('active');
             });
         });
+
+        // Shows $300 instead of $260 in .js-standard-fee and removes the "rising to $300" note
+        // (.js-fee-rise) from 1 Feb 2027, matching booking.html.
+        if (new Date() >= new Date('2027-02-01T00:00:00+11:00')) {
+            document.querySelectorAll('.js-standard-fee').forEach(el => { el.textContent = '$300'; });
+            document.querySelectorAll('.js-fee-rise').forEach(el => el.remove());
+        }
 
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
