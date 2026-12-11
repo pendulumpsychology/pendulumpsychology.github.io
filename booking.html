@@ -11,6 +11,9 @@
   the extended location, and a practice-wide price of $260 that rises to $300 on 1 Feb 2027.
   This page only displays those fees; keep the numbers below in step with Halaxy.
   Links can open an option directly with #standard or #extended.
+  Standard hours are closed to new clients: in Halaxy, Deakin's online booking only accepts
+  existing clients with a Current status, while the extended location accepts anyone. The
+  page text says so in the header and on the Standard hours card.
 -->
 <html lang="en-AU">
 <head>
@@ -276,6 +279,7 @@
         }
         .choice-when { font-size: 0.9rem; color: var(--text-body); line-height: 1.6; }
         .choice-fee { font-size: 0.95rem; font-weight: 500; color: var(--teal-dark); margin-top: 0.4rem; }
+        .choice-status { font-size: 0.85rem; color: var(--text-body); margin-top: 0.4rem; }
         .choice-action { font-size: 0.8rem; letter-spacing: 0.04em; color: var(--teal-mid); margin-top: 0.6rem; }
         .choice-note {
             font-size: 0.85rem; color: var(--text-body); line-height: 1.7;
@@ -390,7 +394,7 @@
         <div class="booking-header">
             <h1>Book a session</h1>
             <p>Sessions in standard hours are <span class="js-standard-fee">$260</span><span class="js-fee-rise"> (rising to $300 from 1 February 2027)</span>, and sessions in extended hours are $400. Payment is taken when you book. If you have a valid Mental Health Treatment Plan from your GP, you can claim a Medicare rebate of $149.05 after the session, whichever time you choose.</p>
-            <p>If nothing suits below, or availability is limited, reach out to Melissa at <a href="mailto:pendulumpsychology@gmail.com">pendulumpsychology@gmail.com</a> and she can help find a time.</p>
+            <p>My daytime sessions are full, so standard hours are closed to new clients. If you're new, you're welcome to book an evening or early-morning session in extended hours.</p>
         </div>
 
         <div class="booking-notes">
@@ -415,12 +419,14 @@
                     <span class="choice-title">Standard hours</span>
                     <span class="choice-when">Monday, Thursday and Friday, 10am to 4pm</span>
                     <span class="choice-fee"><span class="js-standard-fee">$260</span> per session</span>
+                    <span class="choice-status">Current clients only. Closed to new clients.</span>
                     <span class="choice-action">See available times</span>
                 </button>
                 <button type="button" class="choice-card" data-booking="extended" aria-pressed="false" aria-controls="bookingFrameWrap">
                     <span class="choice-title">Extended hours</span>
                     <span class="choice-when">Monday 5pm to 7pm and Friday 7am to 9am, every second week</span>
                     <span class="choice-fee">$400 per session</span>
+                    <span class="choice-status">Open to new and current clients</span>
                     <span class="choice-action">See available times</span>
                 </button>
             </div>
